@@ -449,6 +449,20 @@ describe('Reports Content Component', () => {
       ]);
     }));
 
+    it('should update fast actions when report has no contact', fakeAsync(() => {
+      store.overrideSelector(Selectors.getSelectedReportDoc, { form: 'P', from: '+254712345678' });
+      store.refreshState();
+      fixture.detectChanges();
+
+      flush();
+
+      expect(medicDb.get.notCalled).to.be.true;
+      expect(fastActionButtonService.getReportRightSideActions.calledOnce).to.be.true;
+      const params = fastActionButtonService.getReportRightSideActions.args[0][0];
+      expect(params.reportContentType).to.be.undefined;
+      expect(params.communicationContext.sendTo).to.be.undefined;
+    }));
+
     it('should not update fast actions', fakeAsync(() => {
       store.overrideSelector(Selectors.getSelectMode, true);
       store.refreshState();

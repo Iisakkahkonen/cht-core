@@ -268,10 +268,11 @@ export class ReportsContentComponent implements OnInit, OnDestroy {
       return;
     }
 
+    const contactId = selectedReportDoc.contact?._id;
     this.fastActionList = await this.fastActionButtonService.getReportRightSideActions({
       reportContentType: selectedReportDoc.content_type,
       communicationContext: {
-        sendTo: await this.getReportContact(selectedReportDoc.contact._id),
+        sendTo: contactId ? await this.getReportContact(contactId) : undefined,
         callbackOpenSendMessage: (sendTo) => this.modalService.show(SendMessageComponent, { data: { to: sendTo } }),
       },
     });
